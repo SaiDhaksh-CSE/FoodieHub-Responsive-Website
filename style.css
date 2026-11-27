@@ -1,0 +1,367 @@
+
+/* Basic page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header using Flexbox */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e64b2e;
+}
+
+.logo span {
+    color: #333;
+}
+
+/* Navigation using Flexbox */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #e64b2e;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 5%;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600") center/cover;
+    color: white;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* Search Bar using Flexbox */
+.search-box {
+    display: flex;
+    justify-content: center;
+    max-width: 550px;
+    margin: auto;
+    gap: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 14px 22px;
+    background-color: #e64b2e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Food Categories */
+.categories {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.categories h2,
+.restaurants h2,
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Category buttons using Flexbox */
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 10px 22px;
+    border: 1px solid #e64b2e;
+    border-radius: 25px;
+    background-color: white;
+    color: #e64b2e;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background-color: #e64b2e;
+    color: white;
+}
+
+/* Restaurant Section */
+.restaurants {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+/* CSS Grid for restaurant cards */
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    container-type: inline-size;
+}
+
+/* Restaurant Card Styling */
+.restaurant-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    font-size: 21px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.card-content p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Restaurant details using Flexbox */
+.card-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.card-details span:first-child {
+    color: #16834a;
+    font-weight: bold;
+}
+
+/* Order Button */
+.order-btn {
+    width: 100%;
+    padding: 11px;
+    background-color: #e64b2e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.order-btn:hover {
+    background-color: #c9361c;
+}
+
+/* Message when no restaurants are found */
+.no-results {
+    display: none;
+    margin-top: 25px;
+    color: #777;
+}
+
+/* About Section */
+.about {
+    padding: 50px 10%;
+    text-align: center;
+    background-color: #fff0eb;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #555;
+}
+
+/* Footer */
+.footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #292929;
+    color: white;
+}
+
+/* Container Query for restaurant cards */
+@container (max-width: 600px) {
+    .restaurant-card img {
+        height: 160px;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .card-content h3 {
+        font-size: 18px;
+    }
+}
+
+/* Tablet Responsive Design */
+@media (max-width: 900px) {
+    .restaurant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    /* Show mobile menu button */
+    .menu-btn {
+        display: block;
+    }
+
+    /* Mobile navigation menu */
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar.show {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 35px 5%;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .categories h2,
+    .restaurants h2,
+    .about h2 {
+        font-size: 23px;
+    }
+
+    /* Single column layout on mobile */
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .restaurant-card img {
+        height: 200px;
+    }
+
+    .about {
+        padding: 40px 6%;
+    }
+}
